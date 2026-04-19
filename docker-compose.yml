@@ -35,6 +35,8 @@ services:
       - ./data:/var/lib/mysql
     env_file:
       - .env
+    # ports:
+    #   - 3306:3306
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
       MYSQL_PASSWORD: ${DB_PASSWORD}
