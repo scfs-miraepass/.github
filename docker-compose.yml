@@ -23,15 +23,16 @@ services:
       DATABASE_URL: ${DATABASE_URL:-mysql+aiomysql://${DB_USERNAME}:${DB_PASSWORD}@database:3306/${DB_DATABASE_NAME}}
       REDIS_URL: ${REDIS_URL:-redis://redis:6379}
     volumes:
-      - /opt/miraepass/backend_logs:/app/logs
+      - ./backend_logs:/app/logs
     depends_on:
       - database
       - redis
   database:
+    container_name: miraepass_mysql
     restart: unless-stopped
     image: mysql
     volumes:
-      - /opt/miraepass/data:/var/lib/mysql
+      - ./data:/var/lib/mysql
     env_file:
       - .env
     environment:
@@ -40,7 +41,7 @@ services:
       MYSQL_USER: ${DB_USERNAME}
       MYSQL_DATABASE: ${DB_DATABASE_NAME}
   redis:
-    container_name: redis
+    container_name: miraepass_redis
     image: docker.io/valkey/valkey
     healthcheck:
       test: redis-cli ping || exit 1
