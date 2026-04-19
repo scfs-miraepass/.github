@@ -1,0 +1,46 @@
+services:
+  miraepass-front:
+    container_name: miraepass_front
+    restart: unless-stopped
+    image: registry.rldn.xyz/scfs.miraepass/front:latest
+    ports:
+      - 3000:3000
+    env_file:
+      - .env
+    environment:
+      NUXT_PUBLIC_API_BASE: ${API_BASE}
+    depends_on:
+      - miraepass-backend
+  miraepass-backend:
+    container_name: miraepass_backend
+    restart: unless-stopped
+    image: registry.rldn.xyz/scfs.miraepass/backend:latest
+    ports:
+      - 8000:8000
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-mysql+aiomysql://${DB_USERNAME}:${DB_PASSWORD}@database:3306/${DB_DATABASE_NAME}}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+    volumes:
+      - /opt/miraepass/backend_logs:/app/logs
+    depends_on:
+      - database
+      - redis
+  database:
+    restart: unless-stopped
+    image: mysql
+    volumes:
+      - /opt/miraepass/data:/var/lib/mysql
+    env_file:
+      - .env
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_DATABASE: ${DB_DATABASE_NAME}
+  redis:
+    container_name: redis
+    image: docker.io/valkey/valkey
+    healthcheck:
+      test: redis-cli ping || exit 1
