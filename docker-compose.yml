@@ -51,10 +51,10 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-
   redis:
     container_name: miraepass_redis
     image: docker.io/valkey/valkey
+    restart: always
     networks:
       - miraepass-net
     healthcheck:
