@@ -9,14 +9,14 @@ services:
       - .env
     environment:
       NUXT_PUBLIC_API_BASE: ${API_BASE}
+    networks:
+      - miraepass-net
     depends_on:
       - miraepass-backend
   miraepass-backend:
     container_name: miraepass_backend
     restart: unless-stopped
     image: registry.rldn.xyz/scfs.miraepass/backend:latest
-    ports:
-      - 8000:8000
     env_file:
       - .env
     environment:
@@ -24,9 +24,13 @@ services:
       REDIS_URL: ${REDIS_URL:-redis://redis:6379}
     volumes:
       - ./backend_logs:/app/logs
+    networks:
+      - miraepass-net
     depends_on:
-      - database
-      - redis
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
   database:
     container_name: miraepass_mysql
     restart: unless-stopped
@@ -35,15 +39,30 @@ services:
       - ./data:/var/lib/mysql
     env_file:
       - .env
-    # ports:
-    #   - 3306:3306
     environment:
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
       MYSQL_PASSWORD: ${DB_PASSWORD}
       MYSQL_USER: ${DB_USERNAME}
       MYSQL_DATABASE: ${DB_DATABASE_NAME}
+    networks:
+      - miraepass-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   redis:
     container_name: miraepass_redis
     image: docker.io/valkey/valkey
+    networks:
+      - miraepass-net
     healthcheck:
       test: redis-cli ping || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  miraepass-net:
+    driver: bridge
