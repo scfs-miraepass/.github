@@ -5,14 +5,10 @@ services:
     image: registry.rldn.xyz/scfs.miraepass/front:latest
     ports:
       - 3000:3000
-    env_file:
-      - .env
-    environment:
-      NUXT_PUBLIC_API_BASE: ${API_BASE}
     networks:
       - miraepass-net
     depends_on:
-      - miraepass-backend
+      - backend
   backend:
     container_name: miraepass_backend
     restart: unless-stopped
