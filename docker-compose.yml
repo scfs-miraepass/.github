@@ -1,5 +1,5 @@
 services:
-  miraepass-front:
+  front:
     container_name: miraepass_front
     restart: unless-stopped
     image: registry.rldn.xyz/scfs.miraepass/front:latest
@@ -13,7 +13,7 @@ services:
       - miraepass-net
     depends_on:
       - miraepass-backend
-  miraepass-backend:
+  backend:
     container_name: miraepass_backend
     restart: unless-stopped
     image: registry.rldn.xyz/scfs.miraepass/backend:latest
