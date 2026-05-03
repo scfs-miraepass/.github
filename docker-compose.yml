@@ -8,6 +8,14 @@ services:
     networks:
       - miraepass-net
     depends_on:
+      - dashboard
+  dashboard:
+    container_name: miraepass_dashboard
+    restart: unless-stopped
+    image: registry.rldn.xyz/scfs.miraepass/dashboard:latest
+    networks:
+      - miraepass-net
+    depends_on:
       - backend
   backend:
     container_name: miraepass_backend
