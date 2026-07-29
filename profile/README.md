@@ -1,4 +1,4 @@
-![배너](banner.png)
+![배너](/banner.png)
 
 <div align="center">
   <h1>MIRAEPASS</h1>
