@@ -9,17 +9,14 @@
 <br />
 
 ## ✨ 공식 문서
----
 운영및 개발을 위한 [가이드 문서](https://www.notion.so/rldns/MIRAEPASS-3774cb564c3f80cdb94ec2db4e09dd74)를 제공합니다.
 
 
 ## 🪄 빠른 시작
----
 [운영 가이드-3.빠른가이드](https://www.notion.so/rldns/3774cb564c3f80898b64cfec1b984c1e#3774cb564c3f802abd87ef2b5191bb31)를 참고하세요.
 
 
 ## 📝 LICENSE
----
 ```
 Copyright 2026 임영재(기우12134, rldn12134@rldn.xyz, dyddns101210@gmail.com)
 
